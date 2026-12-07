@@ -32432,7 +32432,15 @@ async function deploy(options) {
 
 async function inspect(options) {
     const { deploymentUrl, cwd, token, orgId, projectId } = options;
-    const args = ["inspect", "--token", token, "--wait", deploymentUrl];
+    const args = [
+        "inspect",
+        "--token",
+        token,
+        "--scope",
+        orgId,
+        "--wait",
+        deploymentUrl,
+    ];
     core.exportVariable("VERCEL_ORG_ID", orgId);
     core.exportVariable("VERCEL_PROJECT_ID", projectId);
     let stdout = "";

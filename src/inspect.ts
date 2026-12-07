@@ -12,7 +12,15 @@ type InspectOptions = {
 export async function inspect(options: InspectOptions) {
 	const { deploymentUrl, cwd, token, orgId, projectId } = options
 
-	const args: string[] = ["inspect", "--token", token, "--wait", deploymentUrl]
+	const args: string[] = [
+		"inspect",
+		"--token",
+		token,
+		"--scope",
+		orgId,
+		"--wait",
+		deploymentUrl,
+	]
 
 	core.exportVariable("VERCEL_ORG_ID", orgId)
 	core.exportVariable("VERCEL_PROJECT_ID", projectId)
